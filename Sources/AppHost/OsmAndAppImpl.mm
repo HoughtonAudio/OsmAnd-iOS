@@ -1007,11 +1007,7 @@ static OASBoolean *boxedMatch(OsmAnd::ICU::MatchResult result)
 
 - (NSString *) generateIndexesUrl
 {
-    NSMutableString *res = [NSMutableString stringWithFormat:@"https://download.osmand.net/get_indexes?gzip&osmandver=%@", OAAppVersion.getVersionForUrl];
-    [res appendFormat:@"&nd=%d&ns=%d", self.getAppInstalledDays, self.getAppExecCount];
-    if (self.getUserIosId.length > 0)
-        [res appendFormat:@"&aid=%@", self.getUserIosId];
-    return res;
+    return [NSString stringWithFormat:@"https://download.osmand.net/get_indexes?gzip&osmandver=%@", OAAppVersion.getVersionForUrl];
 }
 
 - (void) instantiateWeatherResourcesManager
@@ -1654,7 +1650,6 @@ static OASBoolean *boxedMatch(OsmAnd::ICU::MatchResult result)
 
 - (void) onApplicationWillEnterForeground
 {
-    [InstallAttribution checkAndReport];
     [[OADiscountHelper instance] checkAndDisplay];
 }
 
@@ -1743,18 +1738,6 @@ static OASBoolean *boxedMatch(OsmAnd::ICU::MatchResult result)
 {
     double userIosIdExpiredTime = [[[OAAppSettings sharedManager] userIosIdExpiredTime] get];
     return userIosIdExpiredTime <= [[NSDate date] timeIntervalSince1970];
-}
-
-- (int) getAppExecCount
-{
-    return (int)[[NSUserDefaults standardUserDefaults] integerForKey:kAppExecCounter];
-}
-
-- (int) getAppInstalledDays
-{
-    NSTimeInterval currentTime = [[NSDate date] timeIntervalSince1970];
-    double appInstalledTime = [[NSUserDefaults standardUserDefaults] doubleForKey:kAppInstalledDate];
-    return (int)((currentTime - appInstalledTime) / (24 * 60 * 60));
 }
 
 - (NSString *) getLanguageCode

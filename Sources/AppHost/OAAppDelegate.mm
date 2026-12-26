@@ -210,8 +210,6 @@ NSNotificationName const OALaunchUpdateStateNotification = @"OALaunchUpdateState
             [self requestUpdatesOnNetworkReachable];
             LogStartup(@"initialize: requested updates on network reachable");
 
-            [InstallAttribution checkAndReport];
-
             _appInitDone = YES;
             _appInitializing = NO;
             [LiveActivityManager.shared refresh];

@@ -522,11 +522,8 @@ static NSMutableArray<OAPlugin *> *allPlugins;
 + (void) fetchOnlinePlugins:(id<OAOnlinePluginsCallback> _Nullable)callback
 {
     OsmAndAppInstance app = OsmAndApp.instance;
-    NSString *url = [NSString stringWithFormat:@"%@?os=ios&version=%@&nd=%d&ns=%d&lang=%@",
-                     ONLINE_PLUGINS_URL, OAAppVersion.getVersion, app.getAppInstalledDays, app.getAppExecCount, app.getLanguageCode];
-    NSString *aid = app.getUserIosId;
-    if (aid.length > 0)
-       url = [url stringByAppendingString:[NSString stringWithFormat:@"&aid=%@", aid]];
+    NSString *url = [NSString stringWithFormat:@"%@?os=ios&version=%@&lang=%@",
+                     ONLINE_PLUGINS_URL, OAAppVersion.getVersion, app.getLanguageCode];
 
     if (!OAUtilities.isReleaseVersion)
         url = [url stringByAppendingString:@"&nightly=true"];
