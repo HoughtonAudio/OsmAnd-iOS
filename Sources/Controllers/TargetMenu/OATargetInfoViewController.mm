@@ -1304,7 +1304,7 @@ static inline BOOL OARowsContainKey(NSArray<OAAmenityInfoRow *> *rows, NSString 
         @"https://osmand.net/api/cm_place?lat=%f&lon=%f&app=%@",
         self.location.latitude,
         self.location.longitude,
-        [OAIAPHelper isPaidVersion] ? @"paid" : @"free"];
+        [OAIAPHelper hasPaidPurchase] ? @"paid" : @"free"];
     
     NSString *preferredLang = [[OAAppSettings sharedManager].settingPrefMapLanguage get];
     if (preferredLang.length == 0)

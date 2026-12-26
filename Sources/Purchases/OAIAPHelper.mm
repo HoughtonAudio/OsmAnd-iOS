@@ -38,6 +38,9 @@ NSString *const OAIAPRequestPurchaseProductNotification = @"OAIAPRequestPurchase
 #define kUserNotFoundStatus 300
 
 #define CARPLAY_FREE YES
+// Unlocks every feature that is gated inside the app. Set to NO to restore the stock purchase checks.
+// OsmAnd Cloud is validated by the server, so it keeps using the has...Purchase methods.
+#define UNLOCK_PAID_FEATURES YES
 #define CARPLAY_START_DATE_SEC (10L * 60L * 60L * 24L) // 10 days
 #define PURCHASE_VALIDATION_PERIOD_SEC 60 * 60 * 24 // daily
 
@@ -186,10 +189,25 @@ static OASubscriptionState *EXPIRED;
 
 + (BOOL) isPaidVersion
 {
-    return [self isFullVersionPurchased]
-            || [self isSubscribedToLiveUpdates]
-            || [self isSubscribedToMaps]
-            || [self isOsmAndProAvailable];
+    return UNLOCK_PAID_FEATURES || [self hasPaidPurchase];
+}
+
++ (BOOL) hasPaidPurchase
+{
+    return [self hasMapsPlusPurchase]
+            || [self hasOsmAndProPurchase]
+            || [[OAAppSettings sharedManager].liveUpdatesPurchased get]
+            || [self isSubscribedToMapperUpdates];
+}
+
++ (BOOL) hasMapsPlusPurchase
+{
+    return [self isSubscribedToMaps] || [self isFullVersionPurchased];
+}
+
++ (BOOL) hasOsmAndProPurchase
+{
+    return [self isSubscribedCrossPlatform] || [self isSubscribedToOsmAndPro];
 }
 
 + (BOOL) isSubscribedToMaps
@@ -219,17 +237,12 @@ static OASubscriptionState *EXPIRED;
 
 + (BOOL)isMapsPlusAvailable
 {
-    return [OAIAPHelper isSubscribedToMaps] || [OAIAPHelper isFullVersionPurchased];
+    return UNLOCK_PAID_FEATURES || [self hasMapsPlusPurchase];
 }
 
 + (BOOL) isOsmAndProAvailable
 {
-//#if defined(DEBUG)
-//    return YES;
-//#else
-    return [self isSubscribedCrossPlatform]
-            || [self isSubscribedToOsmAndPro];
-//#endif
+    return UNLOCK_PAID_FEATURES || [self hasOsmAndProPurchase];
 }
 
 + (BOOL)isExportTypeAvailable:(OAExportSettingsType *)exportType
@@ -239,7 +252,7 @@ static OASubscriptionState *EXPIRED;
 
 + (BOOL)isBackupAvailable
 {
-    return [self isOsmAndProAvailable];
+    return [self hasOsmAndProPurchase];
 }
 
 + (NSTimeInterval)installTime
