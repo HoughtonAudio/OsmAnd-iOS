@@ -175,6 +175,11 @@ typedef NS_ENUM(NSInteger, EOASubscriptionDuration) {
 
 + (BOOL)isPaidVersion;
 
+// Real purchase state, ignoring UNLOCK_PAID_FEATURES. Use for anything OsmAnd's servers validate or are told.
++ (BOOL)hasPaidPurchase;
++ (BOOL)hasMapsPlusPurchase;
++ (BOOL)hasOsmAndProPurchase;
+
 + (BOOL)isSubscribedToMaps;
 + (BOOL)isSubscribedToLiveUpdates;
 + (BOOL)isSubscribedToOsmAndPro;

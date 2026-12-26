@@ -174,8 +174,8 @@
         case EOAPlanTypeChoosePlan:
         {
             BOOL isMaps = [OAIAPHelper isFullVersion:subscription] || ([subscription isKindOfClass:OASubscription.class] && [OAIAPHelper isMapsSubscription:(OASubscription *) subscription]);
-            BOOL mapsPlusPurchased = [OAIAPHelper isMapsPlusAvailable];
-            BOOL osmAndProPurchased = [OAIAPHelper isOsmAndProAvailable];
+            BOOL mapsPlusPurchased = [OAIAPHelper hasMapsPlusPurchase];
+            BOOL osmAndProPurchased = [OAIAPHelper hasOsmAndProPurchase];
             BOOL isPurchased = (isMaps && mapsPlusPurchased) || osmAndProPurchased;
             BOOL available = ((isMaps && [selectedFeature isAvailableInMapsPlus]) || !isMaps) && !isPurchased;
             NSString *patternPlanAvailable = OALocalizedString(available ? @"continue_with" : @"not_available_with");

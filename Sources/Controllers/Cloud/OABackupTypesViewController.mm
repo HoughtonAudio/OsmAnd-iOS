@@ -125,7 +125,7 @@
         {
             NSMutableDictionary *itemData = [NSMutableDictionary dictionary];
             itemData[@"key"] = [type.name stringByAppendingString:@"_cell"];
-            if ([OAIAPHelper isOsmAndProAvailable])
+            if ([OAIAPHelper isBackupAvailable])
             {
                 itemData[@"type"] = [OASwitchTableViewCell getCellIdentifier];
             }
@@ -197,7 +197,7 @@
     }
     else
     {
-        if (![OAIAPHelper isOsmAndProAvailable])
+        if (![OAIAPHelper isBackupAvailable])
         {
             [self onPurchaseButtonTap];
         }

@@ -612,7 +612,7 @@
             }
             else if ([item.key isEqualToString:@"onTrashPressed"])
             {
-                if ([OAIAPHelper isOsmAndProAvailable])
+                if ([OAIAPHelper isBackupAvailable])
                 {
                     cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
                     cell.button.configuration = nil;
@@ -753,7 +753,7 @@
     }
     else if ([item.key isEqualToString:@"onTrashPressed"])
     {
-        if ([OAIAPHelper isOsmAndProAvailable])
+        if ([OAIAPHelper isBackupAvailable])
             [self showViewController:[[OACloudTrashViewController alloc] init]];
         else
             [self onSubscriptionExpired];
