@@ -236,15 +236,8 @@ static NSString *FEATURE_NAUTICAL = @"nautical";
     _lastCheckTime = currentTime;
     
     OsmAndAppInstance app = OsmAndApp.instance;
-    NSString *url = [NSString stringWithFormat:@"%@?os=ios&version=%@&nd=%d&ns=%d&lang=%@",
-                     URL, OAAppVersion.getVersion, app.getAppInstalledDays, app.getAppExecCount, app.getLanguageCode];
-    NSArray<NSString *> *features = [self getFeatures];
-    if (features.count > 0)
-        url = [url stringByAppendingString:[NSString stringWithFormat:@"&features=%@", [features componentsJoinedByString:@","]]];
-
-    NSString *aid = app.getUserIosId;
-    if (aid.length > 0)
-       url = [url stringByAppendingString:[NSString stringWithFormat:@"&aid=%@", aid]];
+    NSString *url = [NSString stringWithFormat:@"%@?os=ios&version=%@&lang=%@",
+                     URL, OAAppVersion.getVersion, app.getLanguageCode];
     
     NSURL *urlObj = [NSURL URLWithString:url];
     NSMutableURLRequest *request = [NSMutableURLRequest requestWithURL:urlObj
@@ -268,23 +261,6 @@ static NSString *FEATURE_NAUTICAL = @"nautical";
     }];
     
     [downloadTask resume];
-}
-
-- (NSArray<NSString *> *)getFeatures
-{
-    NSMutableArray<NSString *> *res = [NSMutableArray array];
-    if (OAIAPHelper.isOsmAndProAvailable)
-        [res addObject:FEATURE_PRO];
-    if (OAIAPHelper.isSubscribedToMaps || OAIAPHelper.isFullVersionPurchased)
-        [res addObject:FEATURE_MAPS];
-    if (OAIAPHelper.isSubscribedToLiveUpdates)
-        [res addObject:FEATURE_LIVE];
-    if (OAIAPHelper.isContourLinesPurchased)
-        [res addObject:FEATURE_CONTOURS];
-    if (OAIAPHelper.isDepthContoursPurchased)
-        [res addObject:FEATURE_NAUTICAL];
-    
-    return [res copy];
 }
 
 - (void) processDiscountResponse:(NSData *)data

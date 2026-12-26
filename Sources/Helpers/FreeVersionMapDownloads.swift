@@ -168,14 +168,7 @@ final class FreeVersionMapDownloads: NSObject {
         }
 
         let app: OsmAndAppProtocol = OsmAndApp.swiftInstance()
-        var params: [String: String] = ["os": "ios", "package": Bundle.main.bundleIdentifier ?? "", "version": OAAppVersion.getVersion(), "lang": app.getLanguageCode(), "nd": String(app.getAppInstalledDays()), "ns": String(app.getAppExecCount())]
-        if let aid = app.getUserIosId(), !aid.isEmpty {
-            params["aid"] = aid
-        }
-
-        let attribution = NSMutableDictionary()
-        InstallAttribution.addParams(attribution)
-        params.merge(attribution as? [String: String] ?? [:]) { $1 }
+        var params: [String: String] = ["os": "ios", "package": Bundle.main.bundleIdentifier ?? "", "version": OAAppVersion.getVersion(), "lang": app.getLanguageCode()]
         params["from"] = from.regionId
         params["to"] = to.regionId
         params["replaces"] = String(replacesCount)
@@ -184,11 +177,7 @@ final class FreeVersionMapDownloads: NSObject {
     }
     
     func registerEmail(_ email: String, onRegistered: @escaping (Bool) -> Void) {
-        var params = ["os": "ios", "email": email]
-        if let aid = OsmAndApp.swiftInstance().getUserIosId(), !aid.isEmpty {
-            params["aid"] = aid
-        }
-
+        let params = ["os": "ios", "email": email]
         sendRequest(Self.registerEmailURL, params: params, post: true) { result in
             let registered = self.isEmailRegistered(email, result)
             if registered {

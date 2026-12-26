@@ -1319,15 +1319,6 @@ static inline BOOL OARowsContainKey(NSArray<OAAmenityInfoRow *> *rows, NSString 
         [urlMutable appendFormat:@"&lang=%@", encodedLang];
     }
     
-    CLLocation *myLocation = [OsmAndApp instance].locationServices.lastKnownLocation;
-    
-    if (myLocation)
-    {
-        [urlMutable appendFormat:@"&mloc=%f,%f",
-         myLocation.coordinate.latitude,
-         myLocation.coordinate.longitude];
-    }
-    
     // NOTE: order is important for NSCachedURLResponse key
     NSArray<NSString *> *sortedKeys =
         [[imageParams allKeys] sortedArrayUsingSelector:@selector(caseInsensitiveCompare:)];
